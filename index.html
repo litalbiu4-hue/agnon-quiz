@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מאויב לאוהב – תרגול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: חם, מעודד, ברור – כמו מורה טובה לפני מבחן
+   IDEA: מחברת עבודה של כיתה ז' על גבעה ירושלמית סוערת
+   PICTURE: גבעת תלפיות עם בית אבן, אוהל קרוע ומשבי רוח
+   COLOUR and TYPE: כחול-רוח עמוק, אבן ירושלמית, זהב חם; Frank Ruhl Libre + Heebo
+   LAYOUT: פס עליון מאויר, ניווט, ואז ארבעה חלקים: עלילה, אמריקאיות, פתוחות, כרטיסיות */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b24);--ink:light-dark(#13232d,#e9eef1);--sky:light-dark(#0f4c63,#0a3445);--stone:light-dark(#efe2c6,#2b2a23);--gold:#e0a526;--soft:light-dark(#f4f7f8,#13252f);--line:light-dark(#d5dde1,#28414f);--ok:light-dark(#1d7a46,#5fd393);--bad:light-dark(#b3261e,#ff8a80);--mut:light-dark(#4b5d67,#a9b8c0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--sky);background:var(--sky);color:#fff;padding:8px 18px;font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#0f4c63;color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,76px);font-weight:900;margin-bottom:.15em}
+.hero p{font-size:18px;max-width:34em;color:#d9eef5;margin:0 0 18px}
+.hero .by{font-family:"Frank Ruhl Libre",serif;font-size:24px;color:#f4c96a;margin-bottom:14px}
+.hero svg{width:100%;height:auto;display:block}
+.gust{animation:blow 6s linear infinite}
+@keyframes blow{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px}
+nav a:hover{background:var(--soft)}
+#score{margin-inline-start:auto;flex:none;align-self:center;font-weight:700;color:var(--mut);font-size:15px}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div style="padding-bottom:clamp(24px,4vw,56px)">
+   <div class="by">ש"י עגנון</div>
+   <h1>מאויב לאוהב</h1>
+   <p>אתר חזרה למבחן בספרות לכיתה ז'. קוראים את שלבי העלילה, עונים על שאלות אמריקאיות ופתוחות, ובסוף משננים מושגים בכרטיסיות. כל תשובה מגיעה עם הסבר.</p>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="גבעה בתלפיות עם בית אבן ומשבי רוח">
+   <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b77a"/><stop offset="1" stop-color="#a9844a"/></linearGradient>
+   <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3e6c8"/><stop offset="1" stop-color="#d8c294"/></linearGradient></defs>
+   <circle cx="420" cy="70" r="34" fill="#f4c96a" opacity=".9"/>
+   <g class="gust" stroke="#bfe6f2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85">
+    <path d="M60 60 q60 -20 120 0 t120 0 q30 10 20 30 q-12 14 -26 2"/>
+    <path d="M180 110 q70 -18 140 0 t140 0"/>
+    <path d="M300 40 q50 -14 100 0 t100 0 q25 8 16 26"/>
+    <path d="M520 110 q50 -14 100 0"/>
+   </g>
+   <path d="M0 300 V220 Q130 160 260 190 T520 175 V300Z" fill="url(#hill)"/>
+   <path d="M0 300 V255 Q150 225 300 245 T520 240 V300Z" fill="#8b6a37"/>
+   <g transform="translate(250 128)">
+    <rect x="0" y="40" width="130" height="80" fill="url(#wall)"/>
+    <path d="M-12 44 L65 0 L142 44Z" fill="#b5532f"/>
+    <path d="M65 0 L142 44 H120Z" fill="#8e3e21"/>
+    <rect x="52" y="78" width="26" height="42" fill="#0f4c63"/>
+    <rect x="14" y="62" width="24" height="22" fill="#0f4c63"/><rect x="92" y="62" width="24" height="22" fill="#0f4c63"/>
+    <g stroke="#c6ad7a" stroke-width="1.5"><path d="M0 60 H130M0 80 H52M78 80H130M0 100 H52M78 100H130"/></g>
+    <rect x="-8" y="118" width="146" height="8" fill="#6f5228"/>
+   </g>
+   <g transform="translate(70 182)" opacity=".85">
+    <path d="M0 40 L36 0 L72 40Z" fill="#e7dcc4"/><path d="M36 0 L50 16 L60 10 L72 40 H40Z" fill="#c5b89c"/>
+    <path d="M36 0 L36 40" stroke="#7a6440" stroke-width="2"/>
+   </g>
+  </svg>
+ </div>
+</header>
+<nav><div class="wrap">
+ <a href="#plot">העלילה</a><a href="#mc">שאלות אמריקאיות</a><a href="#open">שאלות פתוחות</a><a href="#cards">כרטיסיות</a>
+ <span id="score">ציון: 0 / 0</span>
+</div></nav>
+
+<style>
+#plot{background:var(--stone)}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;counter-reset:s}
+.steps li{background:var(--bg);border-radius:14px;padding:16px 16px 18px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);position:absolute;top:-12px;inset-inline-start:14px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#13232d;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:20px;margin:8px 0 4px}
+.steps .w{color:var(--mut);font-size:15px;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.facts div{border-inline-start:4px solid var(--sky);padding:4px 14px}
+</style>
+<section class="band" id="plot"><div class="wrap">
+ <h2>העלילה בשישה שלבים</h2>
+ <p style="max-width:44em;margin:0">הסיפור מתאר מאבק בין שתי דמויות: המספר, שרוצה לבנות לו בית בשכונה החדשה תלפיות שמחוץ לירושלים, והרוח, שמתנהג כמו אדם: מבקר, צוחק, מדבר ומשתולל. בכל שלב המספר בונה משהו חזק יותר, עד שהיחסים ביניהם משתנים.</p>
+ <ol class="steps">
+  <li><b>הטיול הראשון</b>המספר יוצא לתלפיות. הרוח מפזר את בגדיו ומגרש אותו.<div class="w">הרוח: אויב</div></li>
+  <li><b>האוהל</b>המספר מקים אוהל, "מפלט מרוח סועה וסער". הרוח הורס אותו, והמספר חוזר לעיר.<div class="w">ניסיון ראשון לבנות</div></li>
+  <li><b>הצריף</b>המספר מנסה צריף. הרוח מזיז אותו ממקומו, והמספר שוב חוזר לעיר.<div class="w">מבנה חזק יותר, עדיין לא מספיק</div></li>
+  <li><b>הבית הקטן</b>בית מעצים ואבנים. הרוח דוחף את הדלת, שובר חלונות, עולה על הגג והגג נופל. הרוח לועג: "ביתך שבנית היכן הוא?" המספר עונה "ביתך היכן הוא?" ולא צוחק.<div class="w">שיא המאבק</div></li>
+  <li><b>הבית החזק</b>יסודות עמוקים, קורות חזקות ואבנים גדולות. הפעם הרוח אינו יכול להזיק לבית.<div class="w">נקודת המפנה</div></li>
+  <li><b>שכנים</b>הרוח מתחיל לנהוג בנימוס, והמספר משיב לו באותה מידה. הם נעשים שכנים טובים. המספר אוהב את הרוח, ו<em>אולי</em> גם הרוח אוהב אותו.<div class="w">הרוח: אוהב (כמעט)</div></li>
+ </ol>
+ <div class="facts">
+  <div><b>מקום וזמן:</b> שכונת תלפיות בדרום ירושלים, בימים שבהם עוד כמעט לא היו בה בתים. עגנון עצמו בנה שם את ביתו.</div>
+  <div><b>מספר:</b> מספר בגוף ראשון ("אני"), שהוא גם הדמות הראשית.</div>
+  <div><b>אמצעי מרכזי:</b> האנשה – הרוח צוחק, מדבר, מבקר ולבסוף מתנהג בנימוס, כמו שכן.</div>
+ </div>
+</div></section>
+
+<style>
+.qs{display:grid;gap:18px;margin-top:22px}
+.q{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.q h3{font-family:Heebo,sans-serif;font-size:18px;font-weight:700;line-height:1.45}
+.q .n{color:var(--gold);margin-inline-end:6px}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--soft);color:var(--ink);border:2px solid transparent;text-align:start;font-weight:500}
+.opts button:hover:not(:disabled){border-color:var(--sky)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opts button:disabled{cursor:default}
+.ex{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);display:none}
+.ex.show{display:block}.ex b.ok{color:var(--ok)}.ex b.no{color:var(--bad)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.meter{flex:1 1 200px;height:12px;background:var(--soft);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+</style>
+<section class="band" id="mc"><div class="wrap">
+ <h2>שאלות אמריקאיות</h2>
+ <p style="margin:0;max-width:44em">בחרו תשובה אחת. מיד תראו אם צדקתם ולמה.</p>
+ <div class="bar"><div class="meter"><i id="mcBar"></i></div><span id="mcTxt">0 מתוך 0 נענו</span><button class="ghost" id="mcReset">להתחיל מחדש</button></div>
+ <div class="qs" id="mcList"></div>
+</div></section>
+
+<style>
+#open{background:var(--soft)}
+.oq textarea{width:100%;min-height:110px;font:16px/1.6 Heebo,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.oq .tip{color:var(--mut);font-size:15px;margin:0 0 10px}
+.model{display:none;margin-top:12px;border-inline-start:4px solid var(--ok);padding:6px 14px}
+.model.show{display:block}
+.model ul{margin:6px 0 0;padding-inline-start:0;list-style:none}
+.model li label{display:flex;gap:10px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.model input{width:20px;height:20px;margin-top:4px;accent-color:var(--ok);flex:none}
+.cnt{font-weight:700;color:var(--ok)}
+</style>
+<section class="band" id="open"><div class="wrap">
+ <h2>שאלות פתוחות</h2>
+ <p style="margin:0;max-width:44em">כתבו תשובה בעצמכם, ורק אחר כך לחצו "תשובה לדוגמה". סמנו אילו רעיונות הופיעו אצלכם – כך תדעו מה חסר.</p>
+ <div class="qs" id="openList"></div>
+</div></section>
+
+<style>
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:10px 2px 18px;margin-top:20px}
+.card{flex:0 0 min(420px,86%);scroll-snap-align:center;height:250px;perspective:1000px;background:none;border:0;padding:0;color:inherit;min-height:0}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.front{background:#0f4c63;color:#fff;font-family:"Frank Ruhl Libre",serif;font-size:clamp(26px,4vw,34px);font-weight:700}
+.front small{font-family:Heebo,sans-serif;font-size:14px;font-weight:400;color:#bfe6f2;margin-top:12px}
+.back{background:var(--stone);color:var(--ink);transform:rotateY(180deg);font-size:17px;font-weight:500;line-height:1.55;overflow:auto}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<section class="band" id="cards"><div class="wrap">
+ <h2>כרטיסיות לשינון</h2>
+ <p style="margin:0;max-width:44em">לחצו על כרטיס כדי להפוך אותו. אפשר לדפדף עם החצים או בגלילה הצידה.</p>
+ <div class="deck" id="deck"></div>
+ <div class="ctl"><button id="prev">→ הקודם</button><button id="next">הבא ←</button><button class="ghost" id="shuf">לערבב</button><span id="pos" style="color:var(--mut)"></span></div>
+</div></section>
+
+<footer class="band" style="background:#0f4c63;color:#d9eef5;padding-block:28px"><div class="wrap">בהצלחה במבחן! ש"י עגנון (1888–1970) זכה בפרס נובל לספרות בשנת 1966. הסיפור "מאויב לאוהב" פורסם לראשונה בעיתון "הארץ" ב־1941.</div></footer>
+
+<script>
+{
+const MC=[
+ ["היכן מתרחש הסיפור?",["בתל אביב, ליד הים","בשכונת תלפיות שמחוץ לירושלים","בכפר קטן בגליל","בעיר בוצ'אץ' שבה נולד עגנון"],1,"הסיפור מתרחש בתלפיות, שכונה חדשה בדרום ירושלים, שבימים ההם עוד כמעט לא נבנתה. עגנון עצמו בנה שם את ביתו."],
+ ["מי מספר את הסיפור?",["מספר בגוף ראשון, שהוא גם הדמות הראשית","הרוח מספר את הסיפור","מספר בגוף שלישי שאינו משתתף בעלילה","שכן של המספר"],0,"המספר מדבר על עצמו ב\"אני\" (\"בניתי\", \"אמרתי\"). הוא גם הגיבור שנאבק ברוח."],
+ ["איזה אמצעי אומנותי מרכזי משמש בתיאור הרוח?",["חריזה","האנשה – הרוח מתנהג כמו אדם","דו־שיח בין שני אנשים","תיאור מדעי של מזג האוויר"],1,"הרוח צוחק, מדבר, מבקר, לועג ובסוף נוהג בנימוס. כשנותנים תכונות אנושיות לדבר שאינו אדם – זו האנשה."],
+ ["מהו הסדר הנכון של ניסיונות הבנייה של המספר?",["בית חזק ← צריף ← אוהל","צריף ← אוהל ← בית קטן ← בית חזק","אוהל ← צריף ← בית קטן ← בית חזק","בית קטן ← אוהל ← בית חזק"],2,"בכל פעם המספר בונה משהו יציב יותר: אוהל, צריף, בית קטן מעצים ואבנים, ובסוף בית עם יסודות עמוקים ואבנים גדולות. העלילה בנויה כמו מדרגות."],
+ ["מה עשה הרוח לצריף?",["שבר את חלונותיו","הזיז אותו ממקומו","שרף אותו","לא הצליח לפגוע בו"],1,"הרוח הזיז את הצריף ממקומו, והמספר חזר שוב לעיר. את החלונות שבר הרוח מאוחר יותר, בבית הקטן."],
+ ["מה שאל הרוח את המספר בלעג, אחרי שגג הבית הקטן נפל?",["למה באת לכאן?","ביתך שבנית היכן הוא?","האם אתה רוצה להיות חברי?","מתי תחזור לעיר?"],1,"הרוח צוחק ושואל \"ביתך שבנית היכן הוא?\" – הוא מתגאה בכך שהרס את הבית."],
+ ["המספר ענה לרוח \"ביתך היכן הוא?\" ולא צחק. מה מלמדת התשובה?",["שהמספר נעלב ובורח","שהמספר מזכיר לרוח שלרוח עצמו אין בית, ועונה בשקט ובחוכמה","שהמספר רוצה לגור עם הרוח","שהמספר לא הבין את השאלה"],1,"המספר מחזיר לרוח את השאלה: לרוח אין בית קבוע, הוא נודד. המספר לא צוחק ולא כועס – הוא עונה בשקט ומראה שהוא לא מוותר."],
+ ["מדוע הבית האחרון עמד בפני הרוח?",["כי הרוח עזב את תלפיות","כי המספר בנה אותו עם יסודות עמוקים, קורות חזקות ואבנים גדולות","כי שכנים עזרו להחזיק אותו","כי הוא נבנה בקיץ"],1,"הפעם המספר השקיע ובנה בית חזק באמת, עם יסודות עמוקים. זו נקודת המפנה: מעכשיו הרוח לא יכול להזיק לבית."],
+ ["מה מבטאת הכותרת \"מאויב לאוהב\"?",["את שם השכונה","תהליך של שינוי ביחסים בין המספר לרוח","את שם הרוח","שהמספר והרוח היו תמיד חברים"],1,"הכותרת מסכמת את המהלך של הסיפור: בהתחלה הרוח הוא אויב, ובסוף הוא נעשה שכן טוב, אולי אפילו אוהב."],
+ ["בסוף הסיפור המספר אומר שהוא אוהב את הרוח, ו\"שמא\" גם הרוח אוהב אותו. מה פירוש המילה \"שמא\" וממה היא מלמדת?",["\"בטוח\" – הם חברים לגמרי","\"אולי\" – יש עדיין ספק אם הרוח באמת השתנה","\"אף פעם\" – הם עדיין אויבים","\"מחר\" – זה יקרה בעתיד"],1,"\"שמא\" = אולי. המספר זהיר יותר מהכותרת: הכותרת מבטיחה \"אוהב\", אבל בסוף יש ספק. השלום בין השניים אינו מובטח לגמרי."],
+ ["למילה \"רוח\" בעברית יש שתי משמעויות. אילו?",["אוויר נושב, וגם נפש או אומץ של אדם","מים ואש","בית ואוהל","יום ולילה"],0,"\"רוח\" היא גם אוויר שנושב וגם רוח האדם – נפשו, אומץ ליבו. כך הסיפור הוא גם על מאבק עם הטבע וגם על כוח הרוח של המספר שלא נשבר."],
+ ["איזו תכונה של המספר בולטת לאורך הסיפור?",["עצלות","התמדה – הוא לא מוותר ומנסה שוב ושוב","פחדנות","גאווה ולעג לאחרים"],1,"אחרי כל כישלון המספר חוזר לעיר, אבל שב ומנסה שוב, וכל פעם בונה חזק יותר. ההתמדה היא שמביאה לניצחון."],
+ ["מה מאפיין את הטון (הנימה) של הסיפור?",["טון עצוב ומפחיד","טון הומוריסטי ושובב, גם כשמתוארים קשיים","טון של מאמר מדעי","טון של מכתב רשמי"],1,"עגנון מתאר מאבק קשה, אבל בהומור: הרוח לועג, המספר עונה בשנינות, ובסוף הם מנהלים שיחות מנומסות של שכנים."],
+ ["לפי פרשנות מקובלת, מה יכול הרוח לסמל?",["את הקשיים שעמדו בפני מי שבאו לבנות ולהתיישב בארץ ישראל","את מזג האוויר בחורף בלבד","את בני משפחתו של המספר","את העיר תל אביב"],0,"רבים קוראים את הסיפור כמשל (אלגוריה): הרוח מייצג את הקשיים וההתנגדות שפגשו המתיישבים, והבית החזק – את ההשתרשות בארץ. יש גם שקוראים בו משל ליחסים בין יהודים לערבים בארץ."]
+];
+const OPEN=[
+ ["תארו את שלבי המאבק בין המספר לרוח. מה משתנה משלב לשלב?","כתבו לפחות ארבעה שלבים לפי הסדר.","בכל שלב המספר בונה משהו חזק יותר והרוח מגיב. קודם הרוח מגרש אותו ומפזר את בגדיו, אחר כך הורס את האוהל, מזיז את הצריף, ומפיל את גג הבית הקטן. רק הבית האחרון, עם יסודות עמוקים ואבנים גדולות, עומד. אז הרוח משנה את יחסו ונוהג בנימוס.",["סדר נכון: אוהל, צריף, בית קטן, בית חזק","הרוח פוגע בכל מבנה בדרך אחרת","המבנים נעשים חזקים ויציבים יותר","בסוף הרוח לא מצליח להזיק ומשנה את יחסו"]],
+ ["הסבירו מהי האנשה, והביאו שתי דוגמאות לכך מהסיפור.","הגדרה + שתי דוגמאות.","האנשה היא מתן תכונות ופעולות של אדם לדבר שאינו אדם. בסיפור הרוח \"בא לביקור\", צוחק ושואל בלעג \"ביתך שבנית היכן הוא?\", ובסוף נוהג בנימוס ונעשה שכן. כך הרוח הופך לדמות של ממש, יריב של המספר.",["הגדרה נכונה של האנשה","דוגמה: הרוח צוחק / לועג / מדבר","דוגמה: הרוח מבקר או מתנהג כשכן מנומס","הסבר: הרוח הופך לדמות"]],
+ ["מה המשמעות של חילופי הדברים \"ביתך שבנית היכן הוא?\" – \"ביתך היכן הוא?\"","מה רצה הרוח להשיג, ומה עונה לו המספר?","הרוח לועג למספר על כך שהרס את ביתו. המספר אינו נעלב ואינו צוחק – הוא מחזיר לרוח את אותה שאלה ומזכיר לו שלרוח אין בית בכלל, הוא נודד ממקום למקום. התשובה מראה שהמספר שקול ונחוש ושאינו מוותר, ואולי גם שלמי שיש לו בית, אפילו הרוס, יש משהו שאין לרוח.",["הרוח לועג ומתגאה","המספר מחזיר את השאלה","לרוח אין בית – הוא נודד","המספר לא צוחק: שקט, נחוש, לא מוותר"]],
+ ["האם הכותרת \"מאויב לאוהב\" מתאימה לסוף הסיפור? נמקו.","שימו לב למילה \"שמא\" בסוף.","הכותרת מתאימה כי היא מתארת את השינוי ביחסים: בהתחלה הרוח אויב ובסוף שכן טוב. אבל המספר זהיר יותר מהכותרת – הוא אומר שהוא אוהב את הרוח ו\"שמא\" (אולי) גם הרוח אוהב אותו. כלומר האהבה של הרוח לא בטוחה, והשלום ביניהם תלוי בכך שהבית יישאר חזק.",["הכותרת מתארת תהליך של שינוי","בהתחלה אויב, בסוף שכן","המילה \"שמא\" = אולי, יש ספק","עמדה מנומקת: מתאימה / מתאימה חלקית"]],
+ ["מה אפשר ללמוד מהסיפור על התמודדות עם קשיים?","חשבו גם על החיים שלכם.","המספר אינו מנסה לנצח את הרוח בכוח ואינו בורח לתמיד. הוא לומד מכל כישלון ובונה חזק יותר, עד שהקושי כבר לא יכול לפגוע בו. אז אפשר לחיות לצד הקושי בשלום. המסר: התמדה, סבלנות וחוכמה עוזרות להתגבר על קשיים, ולפעמים \"אויב\" יכול להפוך לשכן.",["התמדה – לא לוותר","ללמוד מכישלון ולהשתפר","להתחזק ולא להילחם בכוח","דוגמה או קישור לחיים"]],
+ ["הסיפור נקרא לעיתים כמשל (אלגוריה). הציעו מה מייצגים הרוח והבית.","משל = סיפור שיש בו משמעות נוספת, עמוקה.","הרוח יכול לייצג את הקשיים והכוחות שהתנגדו למתיישבים בארץ ישראל – הטבע הקשה, ולפי פרשנים מסוימים גם ההתנגדות של שכנים. הבית מייצג את ההשתרשות: רק מי שבונה יסודות עמוקים נשאר במקום. גם חייו של עגנון מתאימים לכך – ביתו נפגע כמה פעמים לפני שבנה את ביתו בתלפיות.",["הרוח = קשיים / התנגדות","הבית = השתרשות, יסודות","קישור להתיישבות בארץ","נימוק מתוך הסיפור"]]
+];
+const CARDS=[
+ ["ש\"י עגנון","סופר עברי (1888–1970). זכה בפרס נובל לספרות ב־1966 – הסופר העברי הראשון שזכה בו."],
+ ["תלפיות","השכונה בדרום ירושלים שבה מתרחש הסיפור, ושבה בנה עגנון את ביתו."],
+ ["האנשה","מתן תכונות של אדם לדבר שאינו אדם. בסיפור: הרוח צוחק, מדבר, מבקר ונעשה שכן."],
+ ["מספר בגוף ראשון","המספר מדבר על עצמו ב\"אני\". בסיפור הוא גם הגיבור שבונה את הבית."],
+ ["שלבי הבנייה","אוהל ← צריף ← בית קטן ← בית חזק עם יסודות עמוקים."],
+ ["\"מפלט מרוח סועה וסער\"","כך מכנה המספר את האוהל: מחסה מפני רוח סוערת. ביטוי שלקוח מספר תהילים."],
+ ["\"ביתך שבנית היכן הוא?\"","לעג של הרוח אחרי שהפיל את גג הבית הקטן. המספר עונה: \"ביתך היכן הוא?\" ולא צוחק."],
+ ["נקודת המפנה","הבית החזק שהרוח אינו יכול להזיק לו. מכאן היחסים משתנים."],
+ ["סוף הסיפור","הרוח נוהג בנימוס, השניים נעשים שכנים טובים. המספר אוהב את הרוח, ו\"שמא\" (אולי) גם הרוח אוהב אותו."],
+ ["משמעות הכותרת","\"מאויב לאוהב\" – תהליך שינוי ביחסים בין המספר לרוח, מעוינות לשכנות טובה."],
+ ["רוח – משמעות כפולה","גם אוויר נושב וגם נפש האדם ואומץ ליבו."],
+ ["אלגוריה (משל)","סיפור שמאחורי העלילה הפשוטה יש לו משמעות נוספת. כאן: הקשיים בהתיישבות בארץ ישראל."],
+ ["הומור","הסיפור מתאר מאבק קשה בנימה שובבה: לעג, תשובות שנונות ושיחות מנומסות עם הרוח."],
+ ["התמדה","התכונה הבולטת של המספר: אחרי כל כישלון הוא חוזר ובונה חזק יותר."],
+ ["רמז מקראי","שימוש בביטויים מן התנ\"ך, כמו \"רוח סועה וסער\" מספר תהילים."]
+];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let answered={},right=0;
+function renderMC(){
+ answered={};right=0;
+ $("#mcList").innerHTML=MC.map((q,i)=>`<div class="q" id="q${i}"><h3><span class="n">${i+1}.</span>${esc(q[0])}</h3><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div><div class="ex" id="ex${i}"></div></div>`).join("");
+ upd();
+}
+function upd(){
+ const n=Object.keys(answered).length;
+ $("#mcBar").style.width=(n/MC.length*100)+"%";
+ $("#mcTxt").textContent=`${n} מתוך ${MC.length} נענו · ${right} נכונות`;
+ $("#score").textContent=`ציון: ${right} / ${n}`;
+ if(n===MC.length)$("#mcTxt").textContent+=` · ציון סופי ${Math.round(right/MC.length*100)}`;
+}
+$("#mcList").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-q]");if(!b)return;
+ const i=+b.dataset.q,j=+b.dataset.o;if(i in answered)return;
+ const q=MC[i],ok=j===q[2];answered[i]=j;if(ok)right++;
+ b.closest(".opts").querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add("right");else if(k===j)x.classList.add("wrong")});
+ const ex=$("#ex"+i);ex.innerHTML=`<b class="${ok?"ok":"no"}">${ok?"נכון!":"לא בדיוק."}</b> ${esc(q[3])}`;ex.classList.add("show");upd();
+});
+$("#mcReset").addEventListener("click",()=>{renderMC();$("#mc").scrollIntoView()});
+renderMC();
+
+$("#openList").innerHTML=OPEN.map((q,i)=>`<div class="q oq"><h3><span class="n">${i+1}.</span>${esc(q[0])}</h3><p class="tip">${esc(q[1])}</p><textarea id="ta${i}" aria-label="התשובה שלי לשאלה ${i+1}" placeholder="כתבו כאן את התשובה שלכם..."></textarea><div class="bar" style="margin-top:10px"><button data-show="${i}">תשובה לדוגמה</button></div><div class="model" id="m${i}"><p style="margin:0 0 6px"><b>תשובה לדוגמה:</b> ${esc(q[2])}</p><b>האם כתבתם את הרעיונות האלה?</b> <span class="cnt" id="c${i}">0/${q[3].length}</span><ul>${q[3].map(k=>`<li><label><input type="checkbox" data-c="${i}">${esc(k)}</label></li>`).join("")}</ul></div></div>`).join("");
+$("#openList").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-show]");if(!b)return;
+ const m=$("#m"+b.dataset.show),on=m.classList.toggle("show");b.textContent=on?"להסתיר":"תשובה לדוגמה";
+});
+$("#openList").addEventListener("change",e=>{
+ const c=e.target.dataset.c;if(c===undefined)return;
+ const all=document.querySelectorAll(`input[data-c="${c}"]`);
+ $("#c"+c).textContent=`${[...all].filter(x=>x.checked).length}/${all.length}`;
+});
+OPEN.forEach((_,i)=>{const t=$("#ta"+i);try{t.value=localStorage.getItem("agnon-ta"+i)||""}catch(e){}t.addEventListener("input",()=>{try{localStorage.setItem("agnon-ta"+i,t.value)}catch(e){}})});
+
+let deck=CARDS.slice();
+const D=$("#deck");
+function renderCards(){
+ D.innerHTML=deck.map((c,i)=>`<button class="card" aria-label="כרטיס ${i+1}: ${esc(c[0])}"><div class="inner"><div class="face front">${esc(c[0])}<small>לחצו כדי להפוך</small></div><div class="face back">${esc(c[1])}</div></div></button>`).join("");
+ D.scrollTo({left:0});pos();
+}
+function cur(){const r=D.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,d=1e9;[...D.children].forEach((c,i)=>{const b=c.getBoundingClientRect(),x=Math.abs(b.left+b.width/2-mid);if(x<d){d=x;best=i}});return best}
+function pos(){$("#pos").textContent=`כרטיס ${cur()+1} מתוך ${deck.length}`}
+function go(k){const i=Math.max(0,Math.min(deck.length-1,cur()+k));D.children[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"})}
+D.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)c.classList.toggle("flip")});
+D.addEventListener("scroll",()=>requestAnimationFrame(pos));
+$("#next").addEventListener("click",()=>go(1));$("#prev").addEventListener("click",()=>go(-1));
+D.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(1)}if(e.key==="ArrowRight"){e.preventDefault();go(-1)}});
+$("#shuf").addEventListener("click",()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}renderCards()});
+renderCards();
+}
+</script>
+</body>
+</html>
